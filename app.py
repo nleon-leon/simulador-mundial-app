@@ -7,7 +7,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# Base de datos de banderas corregida (Emojis nativos)
+# Base de datos de banderas (Usando emojis reales en lugar de texto)
 team_database = {
     "Países Bajos": "🇳🇱", "Marruecos": "🇲🇦", "Costa de Marfil": "🇨🇮", "Noruega": "🇳🇴",
     "Francia": "🇫🇷", "Suecia": "🇸🇪", "México": "🇲🇽", "Ecuador": "🇪🇨",
@@ -19,7 +19,7 @@ team_database = {
     "Brasil": "🇧🇷", "Canadá": "🇨🇦", "Sudáfrica": "🇿🇦", "Japón": "🇯🇵", "TBD": "🏳️"
 }
 
-# Estructura del torneo con todos los partidos reales de tus capturas
+# Estructura del torneo
 default_structure = {
     "r32": [
         {"id": "m1", "team1": "Países Bajos", "team2": "Marruecos", "info": "Hoy - 9:00 p.m.", "next": "r16_1", "slot": "team1"},
@@ -81,7 +81,7 @@ if st.button("🔄 Reiniciar Todo el Torneo"):
 # Banner de Campeón
 if st.session_state.champion and st.session_state.champion != "TBD":
     st.balloons()
-    st.success(f"### 🎉 ¡El Campeón del Mundo según tus predicciones es **{st.session_state.champion}** {team_database.get(st.session_state.champion, '')}! 🏆")
+    st.success(f"### 🎉 ¡El Campeón del Mundo según tus predicciones es **{st.session_state.champion}** {team_database.get(st.session_state.champion, '🏳️')}! 🏆")
 
 # Render de Columnas organizadas
 col1, col2, col3, col4, col5 = st.columns(5)
@@ -92,8 +92,10 @@ with col1:
     for m in st.session_state.tournament["r32"]:
         with st.container(border=True):
             st.caption(m["info"])
-            t1 = st.button(f"{team_database.get(m['team1'], '🏳️')} {m['team1']}", key=f"btn_{m['id']}_1", use_container_width=True)
-            t2 = st.button(f"{team_database.get(m['team2'], '🏳️')} {m['team2']}", key=f"btn_{m['id']}_2", use_container_width=True)
+            flag1 = team_database.get(m['team1'], '🏳️')
+            flag2 = team_database.get(m['team2'], '🏳️')
+            t1 = st.button(f"{flag1} {m['team1']}", key=f"btn_{m['id']}_1", use_container_width=True)
+            t2 = st.button(f"{flag2} {m['team2']}", key=f"btn_{m['id']}_2", use_container_width=True)
             if t1: propagate_winner("r32", m["id"], m["team1"]); st.rerun()
             if t2: propagate_winner("r32", m["id"], m["team2"]); st.rerun()
 
@@ -103,8 +105,10 @@ with col2:
     for mid, m in st.session_state.tournament["r16"].items():
         with st.container(border=True):
             st.caption(m["info"])
-            t1 = st.button(f"{team_database.get(m['team1'], '🏳️')} {m['team1']}", key=f"btn_{mid}_1", use_container_width=True)
-            t2 = st.button(f"{team_database.get(m['team2'], '🏳️')} {m['team2']}", key=f"btn_{mid}_2", use_container_width=True)
+            flag1 = team_database.get(m['team1'], '🏳️')
+            flag2 = team_database.get(m['team2'], '🏳️')
+            t1 = st.button(f"{flag1} {m['team1']}", key=f"btn_{mid}_1", use_container_width=True)
+            t2 = st.button(f"{flag2} {m['team2']}", key=f"btn_{mid}_2", use_container_width=True)
             if t1 and m["team1"] != "TBD": propagate_winner("r16", mid, m["team1"]); st.rerun()
             if t2 and m["team2"] != "TBD": propagate_winner("r16", mid, m["team2"]); st.rerun()
 
@@ -114,8 +118,10 @@ with col3:
     for mid, m in st.session_state.tournament["quarters"].items():
         with st.container(border=True):
             st.caption(m["info"])
-            t1 = st.button(f"{team_database.get(m['team1'], '🏳️')} {m['team1']}", key=f"btn_{mid}_1", use_container_width=True)
-            t2 = st.button(f"{team_database.get(m['team2'], '🏳️')} {m['team2']}", key=f"btn_{mid}_2", use_container_width=True)
+            flag1 = team_database.get(m['team1'], '🏳️')
+            flag2 = team_database.get(m['team2'], '🏳️')
+            t1 = st.button(f"{flag1} {m['team1']}", key=f"btn_{mid}_1", use_container_width=True)
+            t2 = st.button(f"{flag2} {m['team2']}", key=f"btn_{mid}_2", use_container_width=True)
             if t1 and m["team1"] != "TBD": propagate_winner("quarters", mid, m["team1"]); st.rerun()
             if t2 and m["team2"] != "TBD": propagate_winner("quarters", mid, m["team2"]); st.rerun()
 
@@ -125,8 +131,10 @@ with col4:
     for mid, m in st.session_state.tournament["semis"].items():
         with st.container(border=True):
             st.caption(m["info"])
-            t1 = st.button(f"{team_database.get(m['team1'], '🏳️')} {m['team1']}", key=f"btn_{mid}_1", use_container_width=True)
-            t2 = st.button(f"{team_database.get(m['team2'], '🏳️')} {m['team2']}", key=f"btn_{mid}_2", use_container_width=True)
+            flag1 = team_database.get(m['team1'], '🏳️')
+            flag2 = team_database.get(m['team2'], '🏳️')
+            t1 = st.button(f"{flag1} {m['team1']}", key=f"btn_{mid}_1", use_container_width=True)
+            t2 = st.button(f"{flag2} {m['team2']}", key=f"btn_{mid}_2", use_container_width=True)
             if t1 and m["team1"] != "TBD": propagate_winner("semis", mid, m["team1"]); st.rerun()
             if t2 and m["team2"] != "TBD": propagate_winner("semis", mid, m["team2"]); st.rerun()
 
@@ -136,7 +144,9 @@ with col5:
     m = st.session_state.tournament["final"]["final_1"]
     with st.container(border=True):
         st.caption(m["info"])
-        t1 = st.button(f"{team_database.get(m['team1'], '🏳️')} {m['team1']}", key="btn_final_1", use_container_width=True)
-        t2 = st.button(f"{team_database.get(m['team2'], '🏳️')} {m['team2']}", key="btn_final_2", use_container_width=True)
+        flag1 = team_database.get(m['team1'], '🏳️')
+        flag2 = team_database.get(m['team2'], '🏳️')
+        t1 = st.button(f"{flag1} {m['team1']}", key="btn_final_1", use_container_width=True)
+        t2 = st.button(f"{flag2} {m['team2']}", key="btn_final_2", use_container_width=True)
         if t1 and m["team1"] != "TBD": st.session_state.champion = m["team1"]; st.rerun()
         if t2 and m["team2"] != "TBD": st.session_state.champion = m["team2"]; st.rerun()
