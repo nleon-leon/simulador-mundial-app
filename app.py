@@ -7,7 +7,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# Base de datos de banderas (Emoji nativo)
+# Base de datos de banderas corregida (Emojis nativos)
 team_database = {
     "Países Bajos": "🇳🇱", "Marruecos": "🇲🇦", "Costa de Marfil": "🇨🇮", "Noruega": "🇳🇴",
     "Francia": "🇫🇷", "Suecia": "🇸🇪", "México": "🇲🇽", "Ecuador": "🇪🇨",
@@ -19,7 +19,7 @@ team_database = {
     "Brasil": "🇧🇷", "Canadá": "🇨🇦", "Sudáfrica": "🇿🇦", "Japón": "🇯🇵", "TBD": "🏳️"
 }
 
-# Estructura del torneo corregida
+# Estructura del torneo con todos los partidos reales de tus capturas
 default_structure = {
     "r32": [
         {"id": "m1", "team1": "Países Bajos", "team2": "Marruecos", "info": "Hoy - 9:00 p.m.", "next": "r16_1", "slot": "team1"},
@@ -83,7 +83,7 @@ if st.session_state.champion and st.session_state.champion != "TBD":
     st.balloons()
     st.success(f"### 🎉 ¡El Campeón del Mundo según tus predicciones es **{st.session_state.champion}** {team_database.get(st.session_state.champion, '')}! 🏆")
 
-# Render de Columnas
+# Render de Columnas organizadas
 col1, col2, col3, col4, col5 = st.columns(5)
 
 # --- COLUMNA 1: R32 ---
